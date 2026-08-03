@@ -1,0 +1,13 @@
+@model SchoolManagementSystem.Models.Student
+@{ ViewData["Title"] = "Delete Student"; }
+<div class="card">
+<div class="card-header bg-danger text-white">Confirm Delete</div>
+<div class="card-body">
+<p>Are you sure you want to delete <strong>@Model.FullName</strong> (Roll No: @Model.RollNumber)?</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="StudentId" />
+    <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+</div>
+</div>

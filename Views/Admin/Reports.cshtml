@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "Reports"; }
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card"><div class="card-header">Class-wise Student Count</div><div class="card-body">
+        <table class="table"><thead><tr><th>Class</th><th>Students</th></tr></thead>
+        <tbody>@foreach (var c in ViewBag.ClassWiseStudents) { <tr><td>@c.ClassName - @c.Section</td><td>@c.Count</td></tr> }</tbody>
+        </table></div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card"><div class="card-header">Fee Collection by Status</div><div class="card-body">
+        <table class="table"><thead><tr><th>Status</th><th>Total</th></tr></thead>
+        <tbody>@foreach (var f in ViewBag.FeeCollection) { <tr><td>@f.Status</td><td>Rs. @(((decimal)f.Total).ToString("N0"))</td></tr> }</tbody>
+        </table></div></div>
+    </div>
+</div>

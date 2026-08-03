@@ -1,0 +1,20 @@
+@model IEnumerable<SchoolManagementSystem.Models.ClassRoom>
+@{ ViewData["Title"] = "Classes"; }
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card"><div class="card-header">Add Class</div><div class="card-body">
+        <form asp-action="AddClass" method="post">
+            <div class="mb-3"><label class="form-label">Class Name</label><input name="ClassName" class="form-control" placeholder="Grade 9" required /></div>
+            <div class="mb-3"><label class="form-label">Section</label><input name="Section" class="form-control" placeholder="A" required /></div>
+            <div class="mb-3"><label class="form-label">Capacity</label><input name="Capacity" type="number" class="form-control" value="40" /></div>
+            <button class="btn btn-primary w-100"><i class="fa-solid fa-plus"></i> Add</button>
+        </form>
+        </div></div>
+    </div>
+    <div class="col-md-8">
+        <div class="card"><table class="table align-middle mb-0">
+        <thead><tr><th>Class</th><th>Section</th><th>Students</th><th>Capacity</th></tr></thead>
+        <tbody>@foreach (var c in Model) { <tr><td>@c.ClassName</td><td>@c.Section</td><td>@c.Students.Count</td><td>@c.Capacity</td></tr> }</tbody>
+        </table></div>
+    </div>
+</div>

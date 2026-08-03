@@ -1,0 +1,27 @@
+@model IEnumerable<SchoolManagementSystem.Models.Result>
+@{ ViewData["Title"] = "Results"; }
+<div class="card mb-3"><div class="card-body">
+<form method="get" class="d-flex gap-2">
+    <select name="examId" class="form-select" asp-items="ViewBag.Exams" style="width:280px;" onchange="this.form.submit()"><option value="">Select Exam</option></select>
+</form>
+</div></div>
+@if (Model.Any())
+{
+    <div class="card"><table class="table align-middle mb-0">
+    <thead><tr><th>Student</th><th>Marks</th><th>Grade</th><th>Remarks</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Student?.FullName</td>
+            <td>@r.MarksObtained / @r.Exam?.TotalMarks</td>
+            <td><span class="badge-status" style="background:var(--light-blue);color:var(--deep-blue);">@r.Grade</span></td>
+            <td>@r.Remarks</td>
+        </tr>
+    }
+    </tbody></table></div>
+}
+else if (ViewBag.SelectedExam != null)
+{
+    <p class="text-muted">No results entered yet for this exam. <a asp-action="Create" asp-route-examId="@ViewBag.SelectedExam">Enter marks</a></p>
+}

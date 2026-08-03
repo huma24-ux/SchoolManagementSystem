@@ -1,0 +1,19 @@
+@model SchoolManagementSystem.Models.Teacher
+@{ ViewData["Title"] = "Edit Teacher"; }
+<div class="card"><div class="card-header">Edit Teacher</div><div class="card-body">
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+<input type="hidden" asp-for="TeacherId" />
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Full Name</label><input asp-for="FullName" class="form-control" /></div>
+    <div class="col-md-6"><label class="form-label">Email</label><input asp-for="Email" class="form-control" /></div>
+    <div class="col-md-6"><label class="form-label">Phone</label><input asp-for="Phone" class="form-control" /></div>
+    <div class="col-md-6"><label class="form-label">Gender</label><select asp-for="Gender" class="form-select"><option>Male</option><option>Female</option></select></div>
+    <div class="col-md-6"><label class="form-label">Qualification</label><input asp-for="Qualification" class="form-control" /></div>
+    <div class="col-md-6"><label class="form-label">Specialization</label><input asp-for="Specialization" class="form-control" /></div>
+    <div class="col-md-6"><label class="form-label">Salary</label><input asp-for="Salary" class="form-control" /></div>
+    <div class="col-md-6"><label class="form-label">Photo (leave blank to keep current)</label><input type="file" name="photo" class="form-control" /></div>
+</div>
+<div class="mt-4"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Update</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></div>
+</form>
+</div></div>

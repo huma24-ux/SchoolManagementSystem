@@ -1,0 +1,16 @@
+@model SchoolManagementSystem.Models.Exam
+@{ ViewData["Title"] = "Edit Exam"; }
+<div class="card"><div class="card-header">Edit Exam</div><div class="card-body">
+<form asp-action="Edit" method="post">
+<input type="hidden" asp-for="ExamId" />
+<div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Exam Name</label><input asp-for="ExamName" class="form-control" /></div>
+    <div class="col-md-6"><label class="form-label">Exam Date</label><input asp-for="ExamDate" type="date" class="form-control" /></div>
+    <div class="col-md-6"><label class="form-label">Class</label><select asp-for="ClassId" class="form-select" asp-items="ViewBag.Classes"></select></div>
+    <div class="col-md-6"><label class="form-label">Subject</label><select asp-for="SubjectId" class="form-select" asp-items="ViewBag.Subjects"></select></div>
+    <div class="col-md-6"><label class="form-label">Total Marks</label><input asp-for="TotalMarks" class="form-control" /></div>
+    <div class="col-md-6"><label class="form-label">Passing Marks</label><input asp-for="PassingMarks" class="form-control" /></div>
+</div>
+<div class="mt-4"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Update</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></div>
+</form>
+</div></div>

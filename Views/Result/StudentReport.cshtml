@@ -1,0 +1,6 @@
+@model IEnumerable<SchoolManagementSystem.Models.Result>
+@{ ViewData["Title"] = "Report Card"; var student = ViewBag.Student as SchoolManagementSystem.Models.Student; }
+<h5>Report Card - @student?.FullName (@student?.ClassRoom?.ClassName)</h5>
+<div class="card"><table class="table"><thead><tr><th>Exam</th><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead>
+<tbody>@foreach (var r in Model) { <tr><td>@r.Exam?.ExamName</td><td>@r.Exam?.Subject?.SubjectName</td><td>@r.MarksObtained/@r.Exam?.TotalMarks</td><td>@r.Grade</td></tr> }</tbody>
+</table></div>

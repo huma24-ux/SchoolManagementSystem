@@ -1,0 +1,10 @@
+@model SchoolManagementSystem.Models.Fee
+@{ ViewData["Title"] = "Delete Fee Record"; }
+<div class="card"><div class="card-header bg-danger text-white">Confirm Delete</div><div class="card-body">
+<p>Delete fee record for <strong>@Model.Student?.FullName</strong> (@Model.FeeType)?</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="FeeId" />
+    <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+</div></div>

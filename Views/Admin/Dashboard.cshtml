@@ -1,0 +1,91 @@
+@model SchoolManagementSystem.ViewModels.DashboardViewModel
+@{ ViewData["Title"] = "Admin Dashboard"; }
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box"><i class="fa-solid fa-user-graduate"></i></div>
+            <div class="stat-value">@Model.TotalStudents</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:linear-gradient(135deg,#1fb975,#4ddb9a);"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <div class="stat-value">@Model.TotalTeachers</div>
+            <div class="stat-label">Total Teachers</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:linear-gradient(135deg,#f5a524,#ffcf70);"><i class="fa-solid fa-school"></i></div>
+            <div class="stat-value">@Model.TotalClasses</div>
+            <div class="stat-label">Total Classes</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:linear-gradient(135deg,#7c4dff,#a58bff);"><i class="fa-solid fa-book"></i></div>
+            <div class="stat-value">@Model.TotalSubjects</div>
+            <div class="stat-label">Total Subjects</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:linear-gradient(135deg,#1fb975,#4ddb9a);"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="stat-value">Rs. @Model.TotalFeesCollected.ToString("N0")</div>
+            <div class="stat-label">Fees Collected</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:linear-gradient(135deg,#e5484d,#ff7a7e);"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="stat-value">Rs. @Model.TotalFeesPending.ToString("N0")</div>
+            <div class="stat-label">Fees Pending</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:linear-gradient(135deg,#1fb975,#4ddb9a);"><i class="fa-solid fa-check"></i></div>
+            <div class="stat-value">@Model.PresentToday</div>
+            <div class="stat-label">Present Today</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:linear-gradient(135deg,#e5484d,#ff7a7e);"><i class="fa-solid fa-xmark"></i></div>
+            <div class="stat-value">@Model.AbsentToday</div>
+            <div class="stat-label">Absent Today</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">Upcoming Exams</div>
+    <div class="card-body">
+        @if (!Model.UpcomingExams.Any())
+        {
+            <p class="text-muted mb-0">No upcoming exams scheduled.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead><tr><th>Exam</th><th>Subject</th><th>Class</th><th>Date</th></tr></thead>
+                <tbody>
+                @foreach (var e in Model.UpcomingExams)
+                {
+                    <tr>
+                        <td>@e.ExamName</td>
+                        <td>@e.SubjectName</td>
+                        <td>@e.ClassName</td>
+                        <td>@e.ExamDate.ToString("dd MMM yyyy")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

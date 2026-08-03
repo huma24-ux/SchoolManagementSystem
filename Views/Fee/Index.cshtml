@@ -1,0 +1,33 @@
+@model IEnumerable<SchoolManagementSystem.Models.Fee>
+@{ ViewData["Title"] = "Fees"; }
+<div class="d-flex justify-content-between mb-3">
+    <form method="get" class="d-flex gap-2">
+        <select name="status" class="form-select" onchange="this.form.submit()" style="width:180px;">
+            <option value="">All Status</option>
+            <option value="Paid" selected="@(ViewBag.Status?.ToString() == "Paid")">Paid</option>
+            <option value="Unpaid" selected="@(ViewBag.Status?.ToString() == "Unpaid")">Unpaid</option>
+            <option value="Partial" selected="@(ViewBag.Status?.ToString() == "Partial")">Partial</option>
+        </select>
+    </form>
+    <a asp-action="Create" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Fee Record</a>
+</div>
+<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Student</th><th>Type</th><th>Due</th><th>Paid</th><th>Status</th><th>Due Date</th><th>Actions</th></tr></thead>
+<tbody>
+@foreach (var f in Model)
+{
+    var badgeColor = f.Status == SchoolManagementSystem.Models.FeeStatus.Paid ? "#1fb975" : f.Status == SchoolManagementSystem.Models.FeeStatus.Partial ? "#f5a524" : "#e5484d";
+    <tr>
+        <td>@f.Student?.FullName</td>
+        <td>@f.FeeType</td>
+        <td>Rs. @f.AmountDue.ToString("N0")</td>
+        <td>Rs. @f.AmountPaid.ToString("N0")</td>
+        <td><span class="badge-status" style="background:@badgeColor;color:white;">@f.Status</span></td>
+        <td>@f.DueDate.ToString("dd MMM yyyy")</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@f.FeeId" class="btn btn-sm btn-outline-warning"><i class="fa-solid fa-pen"></i></a>
+            <a asp-action="Delete" asp-route-id="@f.FeeId" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></a>
+        </td>
+    </tr>
+}
+</tbody></table></div></div>

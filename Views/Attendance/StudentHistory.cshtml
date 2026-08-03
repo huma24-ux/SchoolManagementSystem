@@ -1,0 +1,6 @@
+@model IEnumerable<SchoolManagementSystem.Models.Attendance>
+@{ ViewData["Title"] = "Attendance History"; var student = ViewBag.Student as SchoolManagementSystem.Models.Student; }
+<h5>@student?.FullName - Attendance History</h5>
+<div class="card"><table class="table"><thead><tr><th>Date</th><th>Status</th><th>Remarks</th></tr></thead>
+<tbody>@foreach (var a in Model) { <tr><td>@a.Date.ToString("dd MMM yyyy")</td><td>@a.Status</td><td>@a.Remarks</td></tr> }</tbody>
+</table></div>

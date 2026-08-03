@@ -1,0 +1,43 @@
+@model IEnumerable<SchoolManagementSystem.Models.Student>
+@{ ViewData["Title"] = "Attendance"; var existing = ViewBag.ExistingAttendance as Dictionary<int, SchoolManagementSystem.Models.AttendanceStatus>; }
+<div class="card mb-3"><div class="card-body">
+<form method="get" class="d-flex gap-2 flex-wrap">
+    <select name="classId" class="form-select" asp-items="ViewBag.Classes" style="width:220px;" onchange="this.form.submit()"><option value="">Select Class</option></select>
+    <input type="date" name="date" value="@ViewBag.SelectedDate" class="form-control" style="width:180px;" />
+    <button class="btn btn-primary">Load</button>
+</form>
+</div></div>
+
+@if (ViewBag.SelectedClass != null && Model.Any())
+{
+    <form asp-action="Mark" method="post">
+        <input type="hidden" name="classId" value="@ViewBag.SelectedClass" />
+        <input type="hidden" name="date" value="@ViewBag.SelectedDate" />
+        <div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Roll No</th><th>Name</th><th>Status</th></tr></thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            var currentStatus = existing != null && existing.ContainsKey(s.StudentId) ? existing[s.StudentId].ToString() : "Present";
+            <tr>
+                <td>@s.RollNumber</td>
+                <td>@s.FullName</td>
+                <td>
+                    <input type="hidden" name="studentIds" value="@s.StudentId" />
+                    <select name="statuses" class="form-select" style="width:150px;">
+                        <option value="Present" selected="@(currentStatus == "Present")">Present</option>
+                        <option value="Absent" selected="@(currentStatus == "Absent")">Absent</option>
+                        <option value="Late" selected="@(currentStatus == "Late")">Late</option>
+                        <option value="Leave" selected="@(currentStatus == "Leave")">Leave</option>
+                    </select>
+                </td>
+            </tr>
+        }
+        </tbody></table></div></div>
+        <button type="submit" class="btn btn-primary mt-3"><i class="fa-solid fa-check"></i> Save Attendance</button>
+    </form>
+}
+else if (ViewBag.SelectedClass != null)
+{
+    <p class="text-muted">No students found in this class.</p>
+}

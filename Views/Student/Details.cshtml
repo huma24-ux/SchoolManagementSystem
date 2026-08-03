@@ -1,0 +1,32 @@
+@model SchoolManagementSystem.Models.Student
+@{ ViewData["Title"] = "Student Details"; }
+<div class="card">
+<div class="card-body">
+<div class="d-flex align-items-center gap-3 mb-4">
+    <img src="@(string.IsNullOrEmpty(Model.PhotoPath) ? "https://via.placeholder.com/90" : Model.PhotoPath)" style="width:90px;height:90px;border-radius:50%;object-fit:cover;" />
+    <div>
+        <h4 class="mb-0">@Model.FullName</h4>
+        <p class="text-muted mb-0">Roll No: @Model.RollNumber | @(Model.ClassRoom != null ? Model.ClassRoom.ClassName + " - " + Model.ClassRoom.Section : "-")</p>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-4"><strong>Email:</strong> @Model.Email</div>
+    <div class="col-md-4"><strong>Phone:</strong> @Model.Phone</div>
+    <div class="col-md-4"><strong>Gender:</strong> @Model.Gender</div>
+    <div class="col-md-4"><strong>DOB:</strong> @Model.DateOfBirth.ToString("dd MMM yyyy")</div>
+    <div class="col-md-4"><strong>Guardian:</strong> @Model.GuardianName (@Model.GuardianPhone)</div>
+    <div class="col-md-4"><strong>Admission Date:</strong> @Model.AdmissionDate.ToString("dd MMM yyyy")</div>
+    <div class="col-12"><strong>Address:</strong> @Model.Address</div>
+</div>
+<hr />
+<h5>Recent Results</h5>
+<table class="table"><thead><tr><th>Exam</th><th>Marks</th><th>Grade</th></tr></thead>
+<tbody>
+@foreach (var r in Model.Results.Take(5))
+{
+    <tr><td>@r.Exam?.ExamName</td><td>@r.MarksObtained</td><td>@r.Grade</td></tr>
+}
+</tbody></table>
+<a asp-action="Index" class="btn btn-secondary mt-2">Back</a>
+</div>
+</div>

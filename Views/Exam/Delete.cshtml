@@ -1,0 +1,10 @@
+@model SchoolManagementSystem.Models.Exam
+@{ ViewData["Title"] = "Delete Exam"; }
+<div class="card"><div class="card-header bg-danger text-white">Confirm Delete</div><div class="card-body">
+<p>Delete exam <strong>@Model.ExamName</strong> (@Model.Subject?.SubjectName - @Model.ClassRoom?.ClassName)?</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="ExamId" />
+    <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+</div></div>

@@ -1,0 +1,23 @@
+@model IEnumerable<SchoolManagementSystem.Models.Student>
+@{ ViewData["Title"] = "Enter Marks"; var exam = ViewBag.Exam as SchoolManagementSystem.Models.Exam; var existing = ViewBag.Existing as Dictionary<int,int>; }
+<h5>Enter Marks: @exam?.ExamName (@exam?.ClassRoom?.ClassName) - Total: @exam?.TotalMarks</h5>
+<form asp-action="Create" method="post">
+<input type="hidden" name="examId" value="@exam?.ExamId" />
+<div class="card"><table class="table align-middle mb-0">
+<thead><tr><th>Roll No</th><th>Name</th><th>Marks Obtained</th></tr></thead>
+<tbody>
+@foreach (var s in Model)
+{
+    var mark = existing != null && existing.ContainsKey(s.StudentId) ? existing[s.StudentId] : 0;
+    <tr>
+        <td>@s.RollNumber</td>
+        <td>@s.FullName</td>
+        <td>
+            <input type="hidden" name="studentIds" value="@s.StudentId" />
+            <input type="number" name="marks" value="@mark" class="form-control" style="width:120px;" min="0" max="@exam?.TotalMarks" />
+        </td>
+    </tr>
+}
+</tbody></table></div>
+<button type="submit" class="btn btn-primary mt-3"><i class="fa-solid fa-save"></i> Save Marks</button>
+</form>
